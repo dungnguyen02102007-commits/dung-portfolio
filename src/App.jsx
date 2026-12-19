@@ -21,7 +21,7 @@ const projects = [
 ]
 
 const awards = [
-  { rank: 'TOP 30', bg: 'bg-[#22C55E]', title: 'AI Riser Vietnam 2026', note: 'Top 30 projects, organised by Google Developer Vietnam.' },
+  { rank: 'TOP 50', bg: 'bg-[#22C55E]', title: 'AI Riser Vietnam 2026', note: 'Top 50, organised by Google Developer Vietnam.' },
   { rank: '3RD', bg: 'bg-[#FFE600]', title: 'CSE Summer School Hackathon 2025', note: 'Third prize. Database & AI pipeline design.' },
   { rank: '2ND', bg: 'bg-[#4ECDC4]', title: 'Remote-Controlled Fire-Fighting Robot Contest 2023', note: 'Second prize.' },
   { rank: 'CONS.', bg: 'bg-[#FF5E97]', title: 'OISP Presentation Contest 2025', note: 'Consolation prize.' },
