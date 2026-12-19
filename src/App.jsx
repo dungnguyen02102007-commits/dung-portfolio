@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, BookOpen, Download, Github, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Download, Github, Globe, Mail, MapPin, Phone } from 'lucide-react'
 
 const GH = 'https://github.com/dungnguyen02102007-commits'
 const shadow = 'shadow-[8px_8px_0px_0px_#000]'
@@ -16,10 +16,12 @@ const projects = [
   { n: '01', bg: 'bg-[#FF5E97]', tag: 'MULTI-AGENT / RAG', title: 'AMASE: Multi-Agent AI System for CV Evaluation', stack: 'Python / LangChain / Claude & Gemini APIs / ChromaDB / SQLite', desc: 'Automated 3-step CV evaluation pipeline: Gemini CV parser, Claude ATS rewriter, Claude hiring probability estimator. Features a ChromaDB RAG reference library and real-time job scraping from LinkedIn/Seek.', href: `${GH}/AMASE-AI`, cta: 'VIEW ON GITHUB', badges: ['MULTI-AGENT', 'RAG'] },
   { n: '02', bg: 'bg-[#4ECDC4]', tag: 'FULL-STACK', title: 'Vietnam Youth Union Website', stack: 'React 19 / Vite / Express 5 / MySQL / Framer Motion', desc: '5-page organizational web system featuring dynamic event calendars, SQL-injection protected REST APIs, and a non-tech-friendly event posting dashboard.', href: `${GH}/youth-union-site`, cta: 'VIEW ON GITHUB', badges: ['FULL-STACK'] },
   { n: '03', bg: 'bg-[#FFE600]', tag: 'ANDROID / ADHD', title: 'FlowyX: Android Assistant for Adults with ADHD', stack: 'Kotlin / Python / Gemini API / Android Keystore', desc: 'Built with a teammate for the RMIT ADC Hackathon 2026 (theme: Neurodivergence). Helps working adults with ADHD start and finish tasks: AI task breakdown into small timed steps, colour-ring timer, colour-block calendar, and Meety, which turns meeting transcripts into minutes and calendar tasks. Data stays on the device.', href: 'https://heyzine.com/flip-book/3de5725a39.html', cta: 'VIEW FLIPBOOK', badges: ['TEAM PROJECT', 'HACKATHON', 'AI'] },
-  { n: '04', bg: 'bg-[#A855F7]', tag: 'GAME AI', title: 'AI Challenge 2026 & Bomberland Game Bots', stack: 'Python / Real-time Decision Game AI / Agile & Git', desc: 'Large-scale image/video search system and real-time decision-making bots for competitive game environments.', href: GH, cta: 'MORE ON GITHUB', badges: ['PYTHON', 'GAME AI', 'AGILE'] },
+  { n: '04', bg: 'bg-[#22C55E]', tag: 'FINTECH / AI', title: 'Savory: AI Meal & Weekly Budget Planner', stack: 'Next.js 15 / TypeScript / Supabase (PostgreSQL, pgvector) / OpenAI / SePay / Vercel', desc: 'Built by team Stairium for the MoMo Tech Contest 2026. Turns a weekly food budget into a 7-day menu with RAG over 362+ recipes and a basket priced from 3,621 real Co.op Online and GO! products, pays through VietQR, and moves leftover money into a savings ledger. My part: backend, DevOps and fintech.', href: 'https://github.com/thaitrongdang/Savory', cta: 'VIEW ON GITHUB', href2: 'https://savory-kappa.vercel.app', cta2: 'OPEN WEB APP', badges: ['TEAM PROJECT', 'MOMO TECH CONTEST', 'RAG'] },
+  { n: '05', bg: 'bg-[#A855F7]', tag: 'GAME AI', title: 'AI Challenge 2026 & Bomberland Game Bots', stack: 'Python / Real-time Decision Game AI / Agile & Git', desc: 'Large-scale image/video search system and real-time decision-making bots for competitive game environments.', href: GH, cta: 'MORE ON GITHUB', badges: ['PYTHON', 'GAME AI', 'AGILE'] },
 ]
 
 const awards = [
+  { rank: 'TOP 30', bg: 'bg-[#22C55E]', title: 'AI Riser Vietnam 2026', note: 'Top 30 projects, organised by Google Developer Vietnam.' },
   { rank: '3RD', bg: 'bg-[#FFE600]', title: 'CSE Summer School Hackathon 2025', note: 'Third prize. Database & AI pipeline design.' },
   { rank: '2ND', bg: 'bg-[#4ECDC4]', title: 'Remote-Controlled Fire-Fighting Robot Contest 2023', note: 'Second prize.' },
   { rank: 'CONS.', bg: 'bg-[#FF5E97]', title: 'OISP Presentation Contest 2025', note: 'Consolation prize.' },
@@ -477,7 +479,7 @@ export default function App() {
           <div className="flex flex-col gap-5"><Tag>02 // TECHNICAL PROJECTS</Tag><H2>SELECTED WORK</H2></div>
           <div className="grid md:grid-cols-2 gap-8">
             {projects.map((p) => (
-              <motion.div key={p.n} {...pop} whileHover={{ x: -4, y: -4 }} className="shake flex flex-col bg-white border-4 border-black shadow-[10px_10px_0_#000]">
+              <motion.div key={p.n} {...pop} whileHover={{ x: -4, y: -4 }} className="shake flex flex-col bg-white border-4 border-black shadow-[10px_10px_0_#000] md:[&:last-child:nth-child(odd)]:col-span-2">
                 <div className={`flex justify-between items-center ${p.bg} border-b-4 border-black px-5 py-3.5 text-sm ${mono}`}><span>PROJECT {p.n}</span><span>{p.tag}</span></div>
                 <div className="p-6 flex flex-col gap-4 grow">
                   <h3 className="m-0 font-display text-[28px] leading-tight uppercase">{p.title}</h3>
@@ -486,6 +488,11 @@ export default function App() {
                   <a href={p.href} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-center gap-2 no-underline bg-black text-white p-3 text-sm border-4 border-black hover:bg-[#FF5E97] hover:text-black ${mono}`}>
                     {p.href.includes('github.com') ? <Github size={18} /> : <BookOpen size={18} />}{p.cta}<ArrowUpRight size={18} />
                   </a>
+                  {p.href2 && (
+                    <a href={p.href2} target="_blank" rel="noopener noreferrer" className={`flex items-center justify-center gap-2 no-underline bg-[#FFE600] text-black p-3 text-sm border-4 border-black hover:bg-[#4ECDC4] ${mono}`}>
+                      <Globe size={18} />{p.cta2}<ArrowUpRight size={18} />
+                    </a>
+                  )}
                   <div className="flex flex-wrap gap-2">
                     {p.badges.map((b) => <span key={b} className={`bg-black text-white px-2.5 py-1.5 text-xs ${mono}`}>{b}</span>)}
                   </div>
