@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, BookOpen, Download, Github, Globe, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, BookOpen, Download, Github, Globe, Mail, MapPin, Moon, Phone, Sun } from 'lucide-react'
 
 const GH = 'https://github.com/dungnguyen02102007-commits'
 const shadow = 'shadow-[8px_8px_0px_0px_#000]'
@@ -8,7 +8,7 @@ const mono = 'font-mono font-bold'
 
 const stats = [
   { big: '3.21', bg: 'bg-[#FFE600]', label: '/ 4.0 GPA // HIGH DISTINCTIONS IN MATH 2 & BUSINESS REQUIREMENTS' },
-  { big: '3+', bg: 'bg-[#4ECDC4]', label: 'COMPETITION AWARDS' },
+  { big: '4', bg: 'bg-[#4ECDC4]', label: 'COMPETITION AWARDS' },
   { big: '100%', bg: 'bg-[#FF5E97]', label: 'PASSION FOR AUTONOMOUS AI AGENTS' },
 ]
 
@@ -332,6 +332,13 @@ export default function App() {
     { t: `Hey, you made it! I'm Jarvis. Wanna know more about Dung, or just chat with me? Ask away, or type "help" for commands.`, k: 'out' },
   ])
   const [toast, setToast] = useState(false)
+  const [dark, setDark] = useState(() => {
+    try { return localStorage.getItem('theme') === 'dark' } catch { return false }
+  })
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', dark)
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light') } catch { /* storage unavailable */ }
+  }, [dark])
   const busy = useRef(false)
   const history = useRef([])
   const termRef = useRef(null)
@@ -414,11 +421,21 @@ export default function App() {
           <div className="bg-[#FDF8F5] border-4 border-black shadow-[4px_4px_0_#000] px-3 py-1">
             <img src="/logos.png" alt="HCMUT and UTS logos" className="block h-11 md:h-12 w-auto" />
           </div>
-          <div className={`hidden md:flex gap-3 text-sm ${mono}`}>
-            {[['about', 'ABOUT'], ['work', 'PROJECTS'], ['xp', 'EXPERIENCE'], ['skills', 'SKILLS']].map(([id, l]) => (
-              <a key={id} href={`#${id}`} className="no-underline text-black px-4 py-2.5 border-[3px] border-black bg-white">{l}</a>
-            ))}
-            <a href="#contact" className="no-underline text-black px-4 py-2.5 border-[3px] border-black bg-[#FF5E97]">CONTACT</a>
+          <div className="flex items-center gap-3">
+            <div className={`hidden md:flex gap-3 text-sm ${mono}`}>
+              {[['about', 'ABOUT'], ['work', 'PROJECTS'], ['xp', 'EXPERIENCE'], ['skills', 'SKILLS']].map(([id, l]) => (
+                <a key={id} href={`#${id}`} className="no-underline text-black px-4 py-2.5 border-[3px] border-black bg-white">{l}</a>
+              ))}
+              <a href="#contact" className="no-underline text-black px-4 py-2.5 border-[3px] border-black bg-[#FF5E97]">CONTACT</a>
+            </div>
+            <button
+              onClick={() => setDark((d) => !d)}
+              aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-pressed={dark}
+              className="flex items-center justify-center w-11 h-11 border-[3px] border-black bg-[#FFE600] shadow-[4px_4px_0_#000] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_#000]"
+            >
+              {dark ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
           </div>
         </nav>
 
@@ -459,7 +476,7 @@ export default function App() {
         <section id="about" className="grid lg:grid-cols-2 gap-12 px-6 md:px-16 py-24">
           <div className="flex flex-col gap-6">
             <Tag>01 // ABOUT ME</Tag>
-            <H2>BUILDING <span className="bg-[#4ECDC4] px-2.5 border-4 border-black">AGENTS</span> THAT ACTUALLY DO THINGS</H2>
+            <H2 className="!leading-[1.18]">BUILDING <span className="bg-[#4ECDC4] px-2.5 border-4 border-black">AGENTS</span> THAT ACTUALLY DO THINGS</H2>
             <div className="shake bg-white border-4 border-black shadow-[10px_10px_0_#000] p-7 text-xl leading-relaxed">
               IT student in the University of Technology Sydney (UTS) &amp; HCMUT joint program in HCMC (Cohort 2025 - 2028). Passionate about <b>multi-agent systems</b>, <b>RAG architecture</b>, and <b>responsive web systems</b>.
             </div>
